@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "Lab 3 - Student, Course & Department API (Ajij Sharma - 2501660020)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Create Department",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Computer Science & Engineering\",\n  \"code\": \"CSE\",\n  \"headOfDepartment\": \"Dr. R. K. Verma\"\n}"
+        },
+        "url": "http://localhost:5000/departments"
+      }
+    },
+    {
+      "name": "2. Create Course",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Database Management Systems\",\n  \"courseCode\": \"CS301\",\n  \"credits\": 4,\n  \"department\": \"PASTE_DEPARTMENT_ID_HERE\"\n}"
+        },
+        "url": "http://localhost:5000/courses"
+      }
+    },
+    {
+      "name": "3. Create Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Rahul Sharma\",\n  \"email\": \"rahul@example.com\",\n  \"rollNumber\": \"2501660021\",\n  \"semester\": 3,\n  \"department\": \"PASTE_DEPARTMENT_ID_HERE\",\n  \"courses\": [\"PASTE_COURSE_ID_HERE\"]\n}"
+        },
+        "url": "http://localhost:5000/students"
+      }
+    },
+    {
+      "name": "4. Filter Students by Department (CSE)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/students?department=CSE"
+      }
+    },
+    {
+      "name": "5. Search Students by Name (Rahul)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/students?search=Rahul"
+      }
+    },
+    {
+      "name": "6. Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"semester\": 4\n}"
+        },
+        "url": "http://localhost:5000/students/PASTE_STUDENT_ID_HERE"
+      }
+    },
+    {
+      "name": "7. Delete Student",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:5000/students/PASTE_STUDENT_ID_HERE"
+      }
+    }
+  ]
+}
